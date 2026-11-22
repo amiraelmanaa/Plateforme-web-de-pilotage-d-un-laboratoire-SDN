@@ -1,0 +1,61 @@
+
+# ==========================================
+# AUTOMATISATION DU TRAFIC LEGITIME
+# ==========================================
+
+# Demarrer les serveurs
+h1 python3 -m http.server 8000 --directory /tmp > /tmp/http_server.log 2>&1 &
+
+h4 env PYTHONPATH=/home/amira/projet-sdn/traffic-venv/lib/python3.12/site-packages python3 -u /home/amira/projet-sdn/topology/dns_server.py > /tmp/dns_server.log 2>&1 &
+
+h2 mkdir -p /run/sshd
+h2 /usr/sbin/sshd -D -e -p 2222 &
+
+h5 mkdir -p /run/sshd
+h5 /usr/sbin/sshd -D -e -p 2222 &
+
+# Creer un fichier pour le test SFTP
+h5 sh -c 'echo "Fichier de test SFTP - Projet SDN" > /tmp/test_sftp.txt'
+
+# Attendre le demarrage des serveurs
+sh sleep 3
+
+# Demarrer la capture globale
+s1 tcpdump -i s1-eth4 -nn -s 0 -w /tmp/traffic_complet.pcap &
+
+sh sleep 2
+
+# ==========================================
+# 1. TRAFIC ICMP
+# ==========================================
+h8 ping -c 5 10.0.2.20
+
+# ==========================================
+# 2. TRAFIC HTTP
+# ==========================================
+h8 python3 -c "import urllib.request; [print(urllib.request.urlopen('http://10.0.2.20:8000').status) for _ in range(5)]"
+
+# ==========================================
+# 3. TRAFIC DNS
+# ==========================================
+h8 env PYTHONPATH=/home/amira/projet-sdn/traffic-venv/lib/python3.12/site-packages python3 -c "import dns.message,dns.query; q=dns.message.make_query('example.com','A'); r=dns.query.udp(q,'10.0.2.30',port=53,timeout=3); print(r.answer)"
+
+# ==========================================
+# 4. TRAFIC SSH
+# ==========================================
+h8 ssh -i /home/amira/.ssh/id_ed25519 -p 2222 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null amira@10.0.2.10 "whoami; hostname"
+
+# ==========================================
+# 5. TRAFIC SFTP
+# ==========================================
+h8 sftp -b /tmp/sftp_batch.txt -i /home/amira/.ssh/id_ed25519 -P 2222 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null amira@10.0.3.10
+
+# ==========================================
+# FIN DE LA CAPTURE
+# ==========================================
+sh sleep 2
+s1 pkill -INT tcpdump
+
+sh sleep 2
+sh ls -lh /tmp/traffic_complet.pcap
+
