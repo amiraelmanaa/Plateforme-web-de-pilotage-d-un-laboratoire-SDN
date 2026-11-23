@@ -1,4 +1,3 @@
-
 from os_ken.base import app_manager
 from os_ken.controller import ofp_event
 from os_ken.controller.handler import (
@@ -24,7 +23,6 @@ class SimpleSwitch13(app_manager.OSKenApp):
         ofproto = datapath.ofproto
         parser = datapath.ofproto_parser
 
-        # Envoyer les paquets inconnus au contrôleur
         match = parser.OFPMatch()
         actions = [
             parser.OFPActionOutput(
@@ -70,8 +68,18 @@ class SimpleSwitch13(app_manager.OSKenApp):
 
         dst = eth.dst
         src = eth.src
-
         dpid = datapath.id
+
+        # Journalisation des événements réseau
+        self.logger.info(
+            "PACKET_IN | Switch=%s | Port=%s | Source=%s | Destination=%s | Type=0x%04x",
+            dpid,
+            in_port,
+            src,
+            dst,
+            eth.ethertype
+        )
+
         self.mac_to_port.setdefault(dpid, {})
         self.mac_to_port[dpid][src] = in_port
 

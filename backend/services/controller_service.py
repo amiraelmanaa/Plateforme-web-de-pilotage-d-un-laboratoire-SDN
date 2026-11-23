@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 
-PROJECT_DIR = Path("/home/amira/projet-sdn")
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 CONTROLLER_DIR = PROJECT_DIR / "controller"
 CONTROLLER_VENV = CONTROLLER_DIR / "venv"
 

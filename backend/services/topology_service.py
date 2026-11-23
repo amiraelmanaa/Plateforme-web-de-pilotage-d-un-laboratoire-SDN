@@ -1,73 +1,74 @@
 import subprocess
-import signal
-import time
-import os
-from pathlib import Path
 
-PROJECT = Path("/home/amira/projet-sdn")
-SCRIPT = PROJECT / "topology/topology.py"
-LOG = Path("/tmp/sdn_topology.log")
-PID = Path("/tmp/sdn_topology.pid")
+SERVICE = "sdn-lab-topology.service"
 
 
 def status():
-    if not PID.exists():
-        return "stopped"
+    """Retourne l'état réel du service Mininet."""
 
-    try:
-        pid = int(PID.read_text())
-        os.kill(pid, 0)
-        return "running"
-    except (ValueError, ProcessLookupError, PermissionError):
-        PID.unlink(missing_ok=True)
-        return "stopped"
+    result = subprocess.run(
+        [
+            "sudo", "-n", "/usr/bin/systemctl",
+            "is-active", SERVICE
+        ],
+        capture_output=True,
+        text=True
+    )
+
+    return "running" if result.returncode == 0 else "stopped"
 
 
 def start_topology():
+    """Démarre la topologie Mininet via systemd."""
+
     if status() == "running":
         return {"status": "already_running"}
 
-    LOG.parent.mkdir(parents=True, exist_ok=True)
+    result = subprocess.run(
+        [
+            "sudo", "-n", "/usr/bin/systemctl",
+            "start", SERVICE
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30
+    )
 
-    with open(LOG, "a") as log:
-        process = subprocess.Popen(
-            ["sudo", "-n", "/usr/bin/python3", str(SCRIPT)],
-            cwd=str(PROJECT),
-            stdout=log,
-            stderr=subprocess.STDOUT,
-            start_new_session=True
-        )
-
-    PID.write_text(str(process.pid))
-    time.sleep(3)
-
-    if process.poll() is not None:
-        PID.unlink(missing_ok=True)
+    if result.returncode != 0:
         return {
             "status": "error",
-            "message": "Mininet n'a pas démarré. Consultez /tmp/sdn_topology.log"
+            "message": result.stderr.strip() or "Impossible de démarrer Mininet."
         }
 
-    return {"status": "running", "pid": process.pid}
+    if status() != "running":
+        return {
+            "status": "error",
+            "message": "Le service Mininet ne fonctionne pas. Consultez journalctl."
+        }
+
+    return {"status": "running"}
 
 
 def stop_topology():
+    """Arrête proprement la topologie Mininet."""
+
     if status() == "stopped":
         return {"status": "already_stopped"}
 
-    pid = int(PID.read_text())
-
-    try:
-        os.killpg(pid, signal.SIGINT)
-        time.sleep(2)
-    except ProcessLookupError:
-        pass
-
-    PID.unlink(missing_ok=True)
-
-    subprocess.run(
-        ["sudo", "-n", "/usr/bin/mn", "-c"],
-        check=False
+    result = subprocess.run(
+        [
+            "sudo", "-n", "/usr/bin/systemctl",
+            "stop", SERVICE
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30
     )
+
+    if result.returncode != 0:
+        return {
+            "status": "error",
+            "message": result.stderr.strip() or "Impossible d'arrêter Mininet."
+        }
 
     return {"status": "stopped"}

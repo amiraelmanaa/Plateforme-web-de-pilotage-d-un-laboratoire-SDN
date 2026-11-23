@@ -1,6 +1,8 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime
+from pathlib import Path
+import subprocess
 
 from services.controller_service import (
     start_controller,
@@ -46,6 +48,42 @@ def lab_status():
     return {
         "controller": controller_status(),
         "topology": topology_status()
+    }
+
+
+@app.get("/api/lab/logs")
+def lab_logs():
+    controller_file = Path("/tmp/sdn_controller.log")
+
+    if controller_file.exists():
+        controller_logs = controller_file.read_text(
+            errors="replace"
+        ).splitlines()[-40:]
+    else:
+        controller_logs = ["Aucun journal OS-Ken disponible."]
+
+    result = subprocess.run(
+        [
+            "journalctl",
+            "-u", "sdn-lab-topology.service",
+            "-n", "40",
+            "--no-pager",
+            "-o", "cat"
+        ],
+        capture_output=True,
+        text=True,
+        timeout=5
+    )
+
+    topology_logs = (
+        result.stdout.splitlines()
+        if result.returncode == 0
+        else ["Impossible de lire les journaux Mininet."]
+    )
+
+    return {
+        "controller": controller_logs,
+        "topology": topology_logs
     }
 
 
