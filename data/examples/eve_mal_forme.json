@@ -1,0 +1,8 @@
+{"timestamp":"2026-12-03T18:59:02.139117+0100","flow_id":1,"event_type":"alert","src_ip":"10.0.1.11","src_port":1,"dest_ip":"10.0.2.20","dest_port":80,"proto":"TCP","alert":{"signature_id":1000002,"signature":"LAB SYN scan","severity":3}}
+{ceci n'est pas du json
+[1, 2, 3]
+{"timestamp":"2026-12-03T18:59:03.000000+0100","event_type":"alert","src_ip":"10.0.1.11","proto":"TCP","alert":{"signature_id":1}}
+{"timestamp":"hier","event_type":"flow","src_ip":"10.0.1.11","dest_ip":"10.0.2.20"}
+{"timestamp":"2026-12-03T18:59:04.000000+0100","event_type":"alert","src_ip":"10.0.1.11","dest_ip":"10.0.2.20","dest_port":99999,"proto":"TCP","alert":{"signature_id":1}}
+{"timestamp":"2026-12-03T18:59:05.000000+0100","flow_id":2,"event_type":"alert","src_ip":"10.0.1.11","dest_ip":"10.0.2.20","dest_port":22,"proto":"TCP"}
+{"timestamp":"2026-12-03T18:59:06.000000+0100","flow_id":3,"event_type":"alert","src_ip":"10.0.1.11","src_port":2,"dest_ip":"10.0.2.20","dest_port":22,"proto":"TCP","alert":{"signature_id":1000002,"signature":"LAB SYN scan","severity":3}}

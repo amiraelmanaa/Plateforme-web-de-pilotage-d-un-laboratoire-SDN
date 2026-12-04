@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Alerte normalisée v1 (Lot 2 - Perception)",
+  "type": "object",
+  "required": ["schema_version", "alert_id", "timestamp", "source", "event_type",
+               "src_ip", "dst_ip", "src_port", "dst_port", "protocol", "service",
+               "severity", "signature", "signature_id", "category",
+               "features", "details", "dedup", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "alert_id": {"type": "string", "minLength": 8},
+    "timestamp": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"},
+    "source": {"enum": ["suricata", "zeek"]},
+    "event_type": {"enum": ["alert", "flow", "dns", "http"]},
+    "src_ip": {"type": "string"},
+    "src_port": {"type": ["integer", "null"], "minimum": 0, "maximum": 65535},
+    "dst_ip": {"type": "string"},
+    "dst_port": {"type": ["integer", "null"], "minimum": 0, "maximum": 65535},
+    "protocol": {"type": ["string", "null"]},
+    "service": {"type": ["string", "null"]},
+    "severity": {"type": ["integer", "null"], "minimum": 1, "maximum": 3,
+                 "description": "Convention Suricata : 1 = la plus grave, 3 = la moins grave. null si la sonde n'en fournit pas."},
+    "signature": {"type": ["string", "null"]},
+    "signature_id": {"type": ["integer", "null"]},
+    "category": {"type": ["string", "null"]},
+    "features": {
+      "type": "object",
+      "required": ["pkts_out", "pkts_in", "bytes_out", "bytes_in", "duration_s"],
+      "additionalProperties": false,
+      "properties": {
+        "pkts_out": {"type": ["number", "null"]},
+        "pkts_in": {"type": ["number", "null"]},
+        "bytes_out": {"type": ["number", "null"]},
+        "bytes_in": {"type": ["number", "null"]},
+        "duration_s": {"type": ["number", "null"]}
+      }
+    },
+    "details": {"type": "object"},
+    "dedup": {
+      "type": "object",
+      "required": ["rule", "window_s", "count", "first_seen", "last_seen", "dst_ports", "merged_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "rule": {"type": "string"},
+        "window_s": {"type": ["number", "null"]},
+        "count": {"type": "integer", "minimum": 1},
+        "first_seen": {"type": "string"},
+        "last_seen": {"type": "string"},
+        "dst_ports": {"type": "array", "items": {"type": "integer"}},
+        "merged_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["file", "line", "native_id"],
+      "additionalProperties": false,
+      "properties": {
+        "file": {"type": ["string", "null"]},
+        "line": {"type": ["integer", "null"]},
+        "native_id": {"type": ["string", "null"]}
+      }
+    }
+  }
+}
