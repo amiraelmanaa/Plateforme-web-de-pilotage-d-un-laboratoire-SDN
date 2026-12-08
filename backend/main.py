@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime
 from pathlib import Path
 import subprocess
+import json
+
 
 from services.controller_service import (
     start_controller,
@@ -24,7 +26,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5174"],
     allow_methods=["*"],
     allow_headers=["*"]
 )
@@ -119,4 +121,52 @@ def lab_stop():
         "message": "Laboratoire arrêté",
         "topology": topology,
         "controller": controller
+    }
+
+@app.get("/api/ids/events")
+def get_ids_events():
+    """
+    Retourne les événements IDS normalisés
+    provenant de Suricata et Zeek.
+    """
+
+    events_file = Path(__file__).resolve().parent.parent / "captures" / "normalized" / "all_events.jsonl"
+
+    if not events_file.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Aucun fichier d'événements IDS disponible."
+        )
+
+    events = []
+
+    try:
+        with events_file.open("r", encoding="utf-8") as file:
+            for line_number, line in enumerate(file, start=1):
+                line = line.strip()
+
+                if not line:
+                    continue
+
+                try:
+                    event = json.loads(line)
+
+                    if isinstance(event, dict):
+                        events.append(event)
+
+                except json.JSONDecodeError:
+                    raise HTTPException(
+                        status_code=500,
+                        detail=f"Événement JSON invalide à la ligne {line_number}."
+                    )
+
+    except OSError as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Erreur de lecture des événements IDS : {error}"
+        )
+
+    return {
+        "total": len(events),
+        "events": events
     }
