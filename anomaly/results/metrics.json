@@ -1,0 +1,13 @@
+{
+  "train_windows": 40,
+  "test_normal": 23,
+  "test_attack": 4,
+  "threshold": 0.7333638081635251,
+  "roc_auc": 0.9673913043478262,
+  "precision": 0.6666666666666666,
+  "recall": 1.0,
+  "f1": 0.8,
+  "false_positive_rate": 0.08695652173913043,
+  "detected_scan": "2/2",
+  "detected_flood": "2/2"
+}

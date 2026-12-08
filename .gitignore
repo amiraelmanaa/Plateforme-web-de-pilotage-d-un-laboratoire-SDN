@@ -22,3 +22,4 @@ dist/
 *.pcapng
 .DS_Store
 traffic-venv/
+anomaly/data/
