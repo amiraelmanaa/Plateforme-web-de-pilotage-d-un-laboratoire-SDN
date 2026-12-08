@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "assets": [
+    {"id":"h1","type":"host","ip":"10.0.2.20","zone":"server","connected_to":"s2","gateway":"10.0.2.1","criticality":null},
+    {"id":"h2","type":"host","ip":"10.0.2.10","zone":"server","connected_to":"s2","gateway":"10.0.2.1","criticality":null},
+    {"id":"h4","type":"host","ip":"10.0.2.30","zone":"server","connected_to":"s2","gateway":"10.0.2.1","criticality":null},
+    {"id":"h3","type":"host","ip":"10.0.1.15","zone":"client","connected_to":"s1","gateway":"10.0.1.1","criticality":null},
+    {"id":"h8","type":"host","ip":"10.0.1.11","zone":"client","connected_to":"s1","gateway":"10.0.1.1","criticality":null},
+    {"id":"h9","type":"host","ip":"10.0.1.12","zone":"client","connected_to":"s1","gateway":"10.0.1.1","criticality":null},
+    {"id":"h5","type":"host","ip":"10.0.3.10","zone":"internal","connected_to":"s3","gateway":"10.0.3.1","criticality":null},
+    {"id":"h6","type":"host","ip":"10.0.3.21","zone":"internal","connected_to":"s3","gateway":"10.0.3.1","criticality":null},
+    {"id":"h7","type":"host","ip":"10.0.3.22","zone":"internal","connected_to":"s3","gateway":"10.0.3.1","criticality":null}
+  ],
+  "network_devices": [
+    {"id":"s1","type":"switch","connected_to":["h3","h8","h9","r1"],"criticality":null},
+    {"id":"s2","type":"switch","connected_to":["h1","h2","h4","r1"],"criticality":null},
+    {"id":"s3","type":"switch","connected_to":["h5","h6","h7","r1"],"criticality":null},
+    {
+      "id":"r1",
+      "type":"router",
+      "interfaces":[
+        {"name":"r1-eth0","ip":"10.0.1.1","zone":"client","connected_to":"s1"},
+        {"name":"r1-eth1","ip":"10.0.2.1","zone":"server","connected_to":"s2"},
+        {"name":"r1-eth2","ip":"10.0.3.1","zone":"internal","connected_to":"s3"}
+      ],
+      "criticality":null
+    }
+  ]
+}

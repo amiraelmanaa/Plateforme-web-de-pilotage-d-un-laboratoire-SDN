@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 import json
 
+from services.incident_builder import build_incidents
+
 
 from services.controller_service import (
     start_controller,
@@ -170,3 +172,53 @@ def get_ids_events():
         "total": len(events),
         "events": events
     }
+
+
+@app.get("/api/incidents")
+def get_incidents():
+    """
+    Retourne les incidents construits à partir des événements IDS normalisés.
+    """
+    events_file = (
+        Path(__file__).resolve().parent.parent
+        / "captures" / "normalized" / "all_events.jsonl"
+    )
+
+    if not events_file.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Aucun fichier d'événements IDS disponible."
+        )
+
+    events = []
+
+    try:
+        with events_file.open("r", encoding="utf-8") as file:
+            for line_number, line in enumerate(file, start=1):
+                line = line.strip()
+                if not line:
+                    continue
+
+                try:
+                    event = json.loads(line)
+                except json.JSONDecodeError:
+                    raise HTTPException(
+                        status_code=500,
+                        detail=f"JSON invalide à la ligne {line_number}."
+                    )
+
+                if isinstance(event, dict):
+                    events.append(event)
+
+        incidents = build_incidents(events)
+
+        return {
+            "total": len(incidents),
+            "incidents": incidents
+        }
+
+    except OSError as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Erreur de lecture des événements IDS : {error}"
+        )
