@@ -1,0 +1,104 @@
+[
+  {
+    "test": "Base : h3 -> h2 joignable",
+    "ok": true,
+    "mesure": ""
+  },
+  {
+    "test": "Base : h8 -> h1 HTTP",
+    "ok": true,
+    "mesure": ""
+  },
+  {
+    "test": "Decision sans marque de validation refusee",
+    "ok": true,
+    "mesure": "marque_validation_absente"
+  },
+  {
+    "test": "... et aucune regle installee",
+    "ok": true,
+    "mesure": ""
+  },
+  {
+    "test": "ACL appliquee",
+    "ok": true,
+    "mesure": "5.65 ms"
+  },
+  {
+    "test": "ACL : h3 -> h2 bloque",
+    "ok": true,
+    "mesure": ""
+  },
+  {
+    "test": "ACL : h3 -> h1 non affecte",
+    "ok": true,
+    "mesure": ""
+  },
+  {
+    "test": "ACL : h8 -> h2 non affecte (legitime)",
+    "ok": true,
+    "mesure": ""
+  },
+  {
+    "test": "Regles visibles dans OVS s1",
+    "ok": true,
+    "mesure": [
+      "cookie=0xa6e7000000000005, duration=3.317s, table=0, n_packets=6, n_bytes=588, hard_timeout=20, send_flow_rem priority=300,ip,nw_src=10.0.1.15,nw_dst=10.0.2.10 actions=drop"
+    ]
+  },
+  {
+    "test": "ACL expiree automatiquement",
+    "ok": true,
+    "mesure": "apres 17.13 s"
+  },
+  {
+    "test": "Apres expiration : h3 -> h2 retabli",
+    "ok": true,
+    "mesure": ""
+  },
+  {
+    "test": "Limitation appliquee (meter OpenFlow)",
+    "ok": true,
+    "mesure": "regles installees sur dpid 1"
+  },
+  {
+    "test": "Debit h3 reduit (limite 1 Mbit/s)",
+    "ok": true,
+    "mesure": "avant 28524.4 -> pendant 1.44 Mbit/s"
+  },
+  {
+    "test": "Debit legitime h8 preserve",
+    "ok": true,
+    "mesure": "h8 : 27370.7 Mbit/s"
+  },
+  {
+    "test": "Limitation expiree et debit retabli",
+    "ok": true,
+    "mesure": "apres 33569.6 Mbit/s (expiration 14.22 s)"
+  },
+  {
+    "test": "Quarantaine appliquee",
+    "ok": true,
+    "mesure": ""
+  },
+  {
+    "test": "Quarantaine : h3 isole (h1 et h2)",
+    "ok": true,
+    "mesure": ""
+  },
+  {
+    "test": "Quarantaine : h8 -> h1 HTTP non affecte",
+    "ok": true,
+    "mesure": ""
+  },
+  {
+    "test": "Annulation de la quarantaine",
+    "ok": true,
+    "mesure": ""
+  },
+  {
+    "test": "Apres annulation : h3 -> h2 retabli",
+    "ok": true,
+    "mesure": ""
+  }
+]
