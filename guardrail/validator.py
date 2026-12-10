@@ -246,7 +246,8 @@ class GardeFou:
                 and initiale.get("origine") not in ("repli_statique", "classique"):
             rp = repli.demander_repli(incident, initiale.get("id_proposition"), initiale.get("motif_rejet"))
             rp = self._statuer(rp, incident)
-            if rp["statut"] == REJETEE:     # le repli lui-meme n'est pas sur : un humain tranche
+            if rp["statut"] == REJETEE and rp["motif_rejet"] != "action_deja_active":
+                # le repli lui-meme n'est pas sur : un humain tranche
                 rp["statut"], rp["motif_rejet"] = HUMAINE, "repli_rejete:%s" % rp["motif_rejet"]
             res["decision_repli"], res["repli_utilise"] = rp, True
             finale = rp

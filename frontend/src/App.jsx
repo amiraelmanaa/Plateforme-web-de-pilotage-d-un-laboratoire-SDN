@@ -6,6 +6,7 @@ import {
   Settings, ChevronRight, Zap, FileText
 } from "lucide-react";
 import "./App.css";
+import AgentPanel from "./AgentPanel"; // Lots 7-8-9
 
 const API = "http://127.0.0.1:8000";
 
@@ -164,6 +165,9 @@ function App() {
           </a>
           <a className="nav-item" href="#topology">
             <Network size={18} /> Topologie
+          </a>
+          <a className="nav-item" href="#agent">
+            <ShieldCheck size={18} /> Agent de réponse
           </a>
           <a className="nav-item" href="#alerts">
             <Bell size={18} /> Alertes
@@ -389,6 +393,8 @@ function App() {
             </div>
           </div>
         </section>
+
+        <AgentPanel api={API} />
 
         <section className="bottom-grid">
           <div className="info-panel" id="alerts">
