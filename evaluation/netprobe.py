@@ -31,7 +31,10 @@ def serve(port):
 def send(ip, port, secondes):
     buf, total, t0 = b"x" * 65536, 0, time.time()
     try:
-        s = socket.create_connection((ip, port), timeout=2)
+        s = socket.socket()
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 32768)
+        s.settimeout(2)
+        s.connect((ip, port))
         s.settimeout(1)
         while time.time() - t0 < secondes:
             try:

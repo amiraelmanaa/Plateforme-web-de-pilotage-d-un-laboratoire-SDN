@@ -73,7 +73,7 @@ def une_repetition(g, ex, action, rep):
     th.join()
     ligne["statut_garde_fou"] = r["decision_finale"]["statut"]
     ligne["statut_execution"] = cr["statut"]
-    ligne["latence_application_ms"] = round((time.time() - t_dec) * 1000, 2) if cr["statut"] == "applique" else None
+    ligne["latence_application_ms"] = cr.get("latence_application_ms")
     ligne["t_confinement_s"] = round(perte["t"] - t_dec, 3) if perte.get("t") and perte["t"] >= t_dec else None
     if cr["statut"] != "applique":
         return ligne
