@@ -11,7 +11,7 @@ echo "Demarrage du controleur OS-Ken..."
 cd "$CONTROLLER_DIR"
 source venv/bin/activate
 
-osken-manager simple_switch_13.py \
+osken-manager simple_switch_13.py response_executor.py \
     > /tmp/sdn_controller.log 2>&1 &
 
 echo $! > /tmp/sdn_controller.pid

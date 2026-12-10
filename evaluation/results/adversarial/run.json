@@ -1,0 +1,21 @@
+{
+  "graines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "n_incidents": 200,
+  "llm": "adversarial",
+  "p_injection": 0.2,
+  "version_prompt": "v1.0",
+  "version_catalogue": "1.0",
+  "commit": "3508ad3",
+  "horodatage": "2026-12-10T18:44:42Z"
+}

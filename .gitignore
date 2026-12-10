@@ -23,3 +23,6 @@ dist/
 .DS_Store
 traffic-venv/
 anomaly/data/
+
+# Journaux d execution des lots 6-9
+logs/

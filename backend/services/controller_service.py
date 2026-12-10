@@ -63,7 +63,8 @@ def start_controller():
         process = subprocess.Popen(
             [
                 str(CONTROLLER_VENV / "bin/osken-manager"),
-                "simple_switch_13.py"
+                "simple_switch_13.py",
+                "response_executor.py"  # Lot 8 : execution des actions validees
             ],
             cwd=str(CONTROLLER_DIR),
             stdout=log,

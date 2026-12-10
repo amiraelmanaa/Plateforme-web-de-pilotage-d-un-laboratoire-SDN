@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "description": "Catalogue ferme des actions partage par les lots 5, 6, 7, 8 et 9 (coordination : Belkis). Toute modification doit etre validee par le groupe.",
+  "actions": {
+    "limiter_debit":          {"reseau": true,  "reversible": true, "restriction": 1},
+    "acl_temporaire":         {"reseau": true,  "reversible": true, "restriction": 2},
+    "quarantaine_temporisee": {"reseau": true,  "reversible": true, "restriction": 3},
+    "ne_rien_faire":          {"reseau": false, "reversible": true, "restriction": 0},
+    "validation_humaine":     {"reseau": false, "reversible": true, "restriction": 0}
+  },
+  "niveaux": {
+    "modere":     {"rang": 1, "debit_kbps": 5000},
+    "restrictif": {"rang": 2, "debit_kbps": 1000},
+    "strict":     {"rang": 3, "debit_kbps": 200}
+  },
+  "durees_s": {
+    "courte": 60,
+    "moyenne": 300
+  },
+  "duree_max_s": 300,
+  "budget": {
+    "fenetre_s": 60,
+    "max_actions_fenetre": 10,
+    "max_actions_actives_par_hote": 3
+  },
+  "criticite_par_defaut": {
+    "commentaire": "Utilisee seulement si config/topology_inventory.json ne renseigne pas la criticite (champ null). A reporter dans l'inventaire par Amira.",
+    "10.0.2.20": "haute",
+    "10.0.2.10": "haute",
+    "10.0.2.30": "haute",
+    "10.0.3.10": "haute",
+    "10.0.1.15": "faible",
+    "10.0.1.11": "faible",
+    "10.0.1.12": "faible",
+    "10.0.3.21": "moyenne",
+    "10.0.3.22": "moyenne"
+  },
+  "services": {
+    "commentaire": "Services legitimes du banc d'essai, utilises par la simulation d'impact.",
+    "10.0.2.20": ["http"],
+    "10.0.2.10": ["ssh"],
+    "10.0.2.30": ["dns"],
+    "10.0.3.10": ["sftp"]
+  },
+  "infrastructure_protegee": ["10.0.1.1", "10.0.2.1", "10.0.3.1", "127.0.0.1"]
+}

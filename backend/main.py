@@ -6,6 +6,7 @@ import subprocess
 import json
 
 from services.incident_builder import build_incidents
+from services.agent_pipeline import router as agent_router  # Lots 6-7-8 (chaine de reponse)
 
 
 from services.controller_service import (
@@ -25,6 +26,8 @@ app = FastAPI(
     description="Plateforme de pilotage du laboratoire SDN",
     version="1.0.0"
 )
+
+app.include_router(agent_router)
 
 app.add_middleware(
     CORSMiddleware,
