@@ -28,7 +28,7 @@ candidat = engine.evaluate(
     motif_rejet="echec_execution"
 )
 
-# Construction de la décision de repli
+# Construction de la décision de repli:
 decision = construire_decision_repli(
     candidat=candidat,
     incident=incident,

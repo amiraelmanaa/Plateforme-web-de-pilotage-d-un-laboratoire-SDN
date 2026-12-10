@@ -28,7 +28,6 @@ TYPES_INONDATION = {
 class ReflexCandidate:
     """
     Résultat interne du moteur réflexe.
-
     Ce candidat sera converti en objet Decision
     par le module decision_builder.py.
     """

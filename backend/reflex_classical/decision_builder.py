@@ -7,7 +7,7 @@ from backend.schemas.decision import Decision
 
 def construire_decision_reflexe(candidat):
     """
-    Convertit un ReflexCandidate en objet Decision.
+    Convertit un ReflexCandidate en objet Decision
     """
 
     return Decision(

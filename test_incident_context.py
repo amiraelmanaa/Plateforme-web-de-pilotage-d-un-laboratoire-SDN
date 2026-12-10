@@ -29,4 +29,4 @@ assert contexte["source"] == "h3"
 assert contexte["hote_cible"] == "h1"
 assert contexte["service_cible"] == "http"
 
-print("EXTRACTION INCIDENT : OK")
+print("EXTRACTION INCIDENT OK")

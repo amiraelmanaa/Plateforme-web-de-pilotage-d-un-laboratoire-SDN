@@ -2,7 +2,7 @@ from backend.reflex_classical.classical_reference import TABLE_REFERENCE, Classi
 
 engine = ClassicalReference(hotes_critiques={"h1"})
 
-# Test 1 : gravité faible
+
 result = engine.evaluate(
     "faible", "h3"
 )

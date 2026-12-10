@@ -35,4 +35,4 @@ assert decision.marque_validation is False
 assert decision.statut is None
 assert decision.motif_rejet is None
 
-print("\nTEST DECISION BUILDER CLASSIQUE RÉUSSI !")
+print("\nTEST DECISION BUILDER CLASSIQUE RÉUSSI ")

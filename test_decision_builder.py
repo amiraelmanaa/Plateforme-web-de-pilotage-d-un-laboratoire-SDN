@@ -33,4 +33,4 @@ assert decision.action == "limiter_debit"
 assert decision.statut is None
 assert decision.marque_validation is False
 
-print("\nTEST DECISION BUILDER RÉUSSI !")
+print("\nTEST DECISION BUILDER RÉUSSI ")

@@ -55,7 +55,7 @@ class Decision:
             if valeur is None or valeur == "":
                 raise ValueError(f"Champ obligatoire manquant : {champ}")
 
-        # Vérification de l'origine
+        
         if self.origine not in ORIGINES_AUTORISEES:
             raise ValueError(f"Origine non autorisée : {self.origine}")
 

@@ -59,4 +59,4 @@ assert decision_humaine.id_incident == "INC-004"
 assert decision_humaine.id_alerte is None
 assert decision_humaine.marque_validation is False
 
-print("INTEGRATION VALIDATION HUMAINE : OK")
+print("INTEGRATION VALIDATION HUMAINE :OK")

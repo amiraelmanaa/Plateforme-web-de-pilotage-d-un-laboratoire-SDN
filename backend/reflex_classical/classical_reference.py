@@ -58,7 +58,7 @@ class ClassicalCandidate:
 class ClassicalReference:
     """
     Référence classique et mécanisme de repli statique.
-    Produit des candidats sans modifier directement le réseau.
+    Produit des candidats sans modifier directement le réseau
     """
 
     def __init__(self, hotes_critiques=None):

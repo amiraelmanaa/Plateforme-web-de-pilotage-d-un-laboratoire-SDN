@@ -42,7 +42,7 @@ assert result.niveau == "modere"
 print("B2 : OK")
 
 
-# B4 : Une seule action active par flux
+# B4 Une seule action active par flux
 engine = ReflexEngine()
 first = engine.evaluate(creer_alerte(id_alerte="ALT-003"))
 second = engine.evaluate(creer_alerte(id_alerte="ALT-004"))
