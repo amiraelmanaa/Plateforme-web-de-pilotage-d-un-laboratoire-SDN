@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Incident réseau normalisé",
+  "description": "Format de sortie du module de corrélation et de construction des incidents (Lot 4).",
+  "type": "object",
+  "required": [
+    "anomaly_aggregation_status",
+    "destination_ips",
+    "events",
+    "events_count",
+    "first_seen",
+    "hotes_concernes",
+    "incident_id",
+    "last_seen",
+    "max_anomaly_score",
+    "schema_version",
+    "service_cible",
+    "severite",
+    "source_ips",
+    "types_alertes",
+    "hypothese",
+    "confiance"
+  ],
+  "properties": {
+    "incident_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "first_seen": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "last_seen": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "events_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_ips": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "destination_ips": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "max_anomaly_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "anomaly_aggregation_status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "partial",
+        "unavailable"
+      ]
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "event_type"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "event_type": {
+            "type": "string"
+          },
+          "anomaly_score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "anomaly_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ok",
+              "model_unavailable",
+              "invalid_input",
+              null
+            ]
+          },
+          "topology": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "severite": {
+      "type": "string",
+      "enum": [
+        "faible",
+        "moyenne",
+        "haute",
+        "critique"
+      ]
+    },
+    "hotes_concernes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "adresse",
+          "role",
+          "criticite"
+        ],
+        "properties": {
+          "adresse": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "source",
+              "cible"
+            ]
+          },
+          "criticite": {
+            "type": "string",
+            "enum": [
+              "faible",
+              "moyenne",
+              "haute",
+              "critique",
+              "inconnue"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "service_cible": {
+      "type": "string"
+    },
+    "types_alertes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hypothese": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confiance": {
+      "type": "string",
+      "enum": [
+        "faible",
+        "moyenne",
+        "haute"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,30 @@
+{
+    "date": "20261123_105749",
+    "capture": "/home/amira/projet-sdn/captures/traffic_20261123_105749.pcap",
+    "scenarios": [
+        {
+            "scenario": "ICMP",
+            "host": "h8",
+            "status": "success",
+            "return_code": 0,
+            "output": "PING 10.0.2.20 (10.0.2.20) 56(84) bytes of data.\n64 bytes from 10.0.2.20: icmp_seq=1 ttl=63 time=0.915 ms\n64 bytes from 10.0.2.20: icmp_seq=2 ttl=63 time=0.209 ms\n64 bytes from 10.0.2.20: icmp_seq=3 ttl=63 time=0.254 ms\n64 bytes from 10.0.2.20: icmp_seq=4 ttl=63 time=0.223 ms\n64 bytes from 10.0.2.20: icmp_seq=5 ttl=63 time=0.384 ms\n\n--- 10.0.2.20 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4133ms\nrtt min/avg/max/mdev = 0.209/0.397/0.915/0.266 ms",
+            "error": ""
+        },
+        {
+            "scenario": "HTTP",
+            "host": "h8",
+            "status": "success",
+            "return_code": 0,
+            "output": "HTTP status: 200",
+            "error": ""
+        },
+        {
+            "scenario": "DNS",
+            "host": "h8",
+            "status": "success",
+            "return_code": 0,
+            "output": "DNS answer: [<DNS example.com. IN A RRset: [<10.0.2.20>]>]",
+            "error": ""
+        }
+    ]
+}

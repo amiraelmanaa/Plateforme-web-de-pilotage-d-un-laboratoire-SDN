@@ -1,0 +1,30 @@
+{
+    "date": "20261123_104029",
+    "capture": "/home/amira/projet-sdn/captures/traffic_20261123_104029.pcap",
+    "scenarios": [
+        {
+            "scenario": "ICMP",
+            "host": "h8",
+            "status": "success",
+            "return_code": 0,
+            "output": "PING 10.0.2.20 (10.0.2.20) 56(84) bytes of data.\n64 bytes from 10.0.2.20: icmp_seq=1 ttl=63 time=9.89 ms\n64 bytes from 10.0.2.20: icmp_seq=2 ttl=63 time=8.93 ms\n64 bytes from 10.0.2.20: icmp_seq=3 ttl=63 time=0.250 ms\n64 bytes from 10.0.2.20: icmp_seq=4 ttl=63 time=0.209 ms\n64 bytes from 10.0.2.20: icmp_seq=5 ttl=63 time=0.218 ms\n\n--- 10.0.2.20 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4037ms\nrtt min/avg/max/mdev = 0.209/3.899/9.890/4.509 ms",
+            "error": ""
+        },
+        {
+            "scenario": "HTTP",
+            "host": "h8",
+            "status": "failed",
+            "return_code": 1,
+            "output": "",
+            "error": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1344, in do_open\n    h.request(req.get_method(), req.selector, req.data, headers,\n  File \"/usr/lib/python3.12/http/client.py\", line 1365, in request\n    self._send_request(method, url, body, headers, encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1411, in _send_request\n    self.endheaders(body, encode_chunked=encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1360, in endheaders\n    self._send_output(message_body, encode_chunked=encode_chunked)\n  File \"/usr/lib/python3.12/http/client.py\", line 1120, in _send_output\n    self.send(msg)\n  File \"/usr/lib/python3.12/http/client.py\", line 1064, in send\n    self.connect()\n  File \"/usr/lib/python3.12/http/client.py\", line 1030, in connect\n    self.sock = self._create_connection(\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.12/urllib/request.py\", line 215, in urlopen\n    return opener.open(url, data, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 515, in open\n    response = self._open(req, data)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 532, in _open\n    result = self._call_chain(self.handle_open, protocol, protocol +\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 492, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1373, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1347, in do_open\n    raise URLError(err)\nurllib.error.URLError: <urlopen error [Errno 111] Connection refused>"
+        },
+        {
+            "scenario": "DNS",
+            "host": "h8",
+            "status": "failed",
+            "return_code": 1,
+            "output": "",
+            "error": "Traceback (most recent call last):\n  File \"/home/amira/projet-sdn/traffic-venv/lib/python3.12/site-packages/dns/query.py\", line 729, in _udp_recv\n    return sock.recvfrom(max_size)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nBlockingIOError: [Errno 11] Resource temporarily unavailable\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/home/amira/projet-sdn/traffic-venv/lib/python3.12/site-packages/dns/query.py\", line 938, in udp\n    r, received_time = receive_udp(\n                       ^^^^^^^^^^^^\n  File \"/home/amira/projet-sdn/traffic-venv/lib/python3.12/site-packages/dns/query.py\", line 832, in receive_udp\n    wire, from_address = _udp_recv(sock, 65535, expiration)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/amira/projet-sdn/traffic-venv/lib/python3.12/site-packages/dns/query.py\", line 731, in _udp_recv\n    _wait_for_readable(sock, expiration)\n  File \"/home/amira/projet-sdn/traffic-venv/lib/python3.12/site-packages/dns/query.py\", line 247, in _wait_for_readable\n    _wait_for(s, True, False, True, expiration)\n  File \"/home/amira/projet-sdn/traffic-venv/lib/python3.12/site-packages/dns/query.py\", line 243, in _wait_for\n    raise dns.exception.Timeout\ndns.exception.Timeout: The DNS operation timed out."
+        }
+    ]
+}
